@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Servicios y Precios — Leon's Peluqueros Madrid</title>
+  <meta name="description" content="Servicios y precios de Leon's Peluqueros en Madrid. Corte clásico, degradado, arreglo de barba, afeitado a navaja. Reserva tu cita.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root{--bg:#0E0B08;--bg2:#1A1612;--fg:#F5EFE6;--muted:#A89B86;--gold:#C9A961;--border:rgba(201,169,97,0.2)}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{background:var(--bg);color:var(--fg)}
+    body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--fg);overflow-x:hidden}
+    .grain{position:fixed;inset:-50%;width:200%;height:200%;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.03;pointer-events:none;z-index:9999;mix-blend-mode:overlay}
+
+    /* Navbar */
+    #nav{position:fixed;top:1.5rem;left:50%;transform:translateX(-50%);z-index:1000;width:calc(100% - 3rem);max-width:1100px}
+    .nav-in{display:flex;align-items:center;gap:1.5rem;padding:.7rem 1.25rem;border:1px solid rgba(201,169,97,.15);border-radius:9999px;background:rgba(14,11,8,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background .4s,border-color .4s}
+    #nav.scrolled .nav-in{background:rgba(14,11,8,.92);border-color:rgba(201,169,97,.3)}
+    .nav-logo{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--gold);text-decoration:none;flex-shrink:0}
+    .nav-links{display:flex;gap:1.75rem;list-style:none;flex:1;justify-content:center}
+    .nav-links a{font-family:'Bebas Neue',sans-serif;letter-spacing:.12em;font-size:.85rem;color:var(--muted);text-decoration:none;transition:color .3s}
+    .nav-links a:hover,.nav-links a.active{color:var(--fg)}
+    .nav-r{display:flex;align-items:center;gap:.75rem;flex-shrink:0}
+    .nav-tel{display:flex;align-items:center;gap:.4rem;font-size:.78rem;color:var(--muted);text-decoration:none;transition:color .3s}
+    .nav-tel:hover{color:var(--gold)}
+    .btn-res{font-family:'Bebas Neue',sans-serif;letter-spacing:.1em;font-size:.82rem;padding:.45rem 1.2rem;border:1px solid var(--gold);color:var(--gold);border-radius:9999px;text-decoration:none;transition:all .3s;white-space:nowrap}
+    .btn-res:hover{background:var(--gold);color:var(--bg)}
+    .lang{font-family:'Bebas Neue',sans-serif;font-size:.78rem;letter-spacing:.1em;color:var(--muted);background:none;border:none;cursor:pointer;padding:.25rem .4rem;transition:color .3s}
+    .lang:hover{color:var(--gold)}
+    .btn-p{display:inline-flex;align-items:center;gap:.5rem;font-family:'Bebas Neue',sans-serif;letter-spacing:.12em;font-size:.9rem;padding:.85rem 2rem;background:var(--gold);color:var(--bg);border-radius:9999px;text-decoration:none;transition:transform .3s,box-shadow .3s;border:none;cursor:pointer}
+    .btn-p:hover{transform:scale(1.03);box-shadow:0 0 28px rgba(201,169,97,.4)}
+    .btn-g{display:inline-flex;align-items:center;gap:.5rem;font-family:'Bebas Neue',sans-serif;letter-spacing:.12em;font-size:.9rem;padding:.85rem 2rem;border:1px solid rgba(245,239,230,.3);color:var(--fg);border-radius:9999px;text-decoration:none;transition:all .3s}
+    .btn-g:hover{border-color:var(--fg);background:rgba(245,239,230,.05);transform:scale(1.03)}
+
+    /* Page header */
+    #page-head{padding:12rem 3rem 6rem;max-width:1300px;margin:0 auto}
+    .lbl{font-family:'Bebas Neue',sans-serif;font-size:.78rem;letter-spacing:.32em;color:var(--gold);margin-bottom:1.25rem}
+    .ttl{font-family:'Playfair Display',serif;font-size:clamp(2rem,4.5vw,3.75rem);line-height:1.1;font-weight:700}
+    .ttl em{font-style:italic;color:var(--gold)}
+    .sep{height:1px;background:var(--border)}
+
+    /* Services tabs */
+    #servicios{padding:0 3rem 7rem;max-width:1300px;margin:0 auto}
+    .tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:4rem;overflow-x:auto}
+    .tab{font-family:'Bebas Neue',sans-serif;letter-spacing:.15em;font-size:.85rem;padding:.85rem 1.75rem;color:var(--muted);background:none;border:none;cursor:pointer;transition:color .3s;white-space:nowrap;position:relative}
+    .tab::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .3s;transform-origin:left}
+    .tab:hover{color:var(--fg)}
+    .tab.active{color:var(--gold)}
+    .tab.active::after{transform:scaleX(1)}
+
+    /* Service panels */
+    .panel{display:none}
+    .panel.active{display:block}
+
+    /* Photo grid per panel */
+    .panel-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:3.5rem;height:340px}
+    .panel-photos.two-col{grid-template-columns:1fr 1fr;height:380px}
+    .panel-photos.one-col{grid-template-columns:1fr;height:420px}
+    .pp{overflow:hidden;position:relative}
+    .pp img{width:100%;height:100%;object-fit:cover;filter:contrast(1.1) saturate(.7);transition:transform .7s,filter .4s}
+    .pp:hover img{transform:scale(1.05);filter:contrast(1.15) saturate(.85)}
+    .pp-label{position:absolute;bottom:0;left:0;right:0;padding:.85rem 1rem;background:linear-gradient(to top,rgba(14,11,8,.85) 0%,transparent 100%);font-family:'Bebas Neue',sans-serif;letter-spacing:.18em;font-size:.78rem;color:var(--gold)}
+
+    .svc-list{display:grid;gap:0}
+    .svc-row{display:flex;justify-content:space-between;align-items:center;padding:1.75rem 0;border-bottom:1px solid var(--border);gap:2rem}
+    .svc-row:last-child{border-bottom:none}
+    .svc-info{}
+    .svc-name{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;margin-bottom:.4rem}
+    .svc-desc{font-size:.84rem;color:var(--muted);line-height:1.65;max-width:50ch}
+    .svc-right{display:flex;align-items:center;gap:2rem;flex-shrink:0}
+    .svc-dur{font-family:'Bebas Neue',sans-serif;font-size:.75rem;letter-spacing:.15em;color:var(--muted)}
+    .svc-price{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--gold);min-width:3.5rem;text-align:right}
+    @media(max-width:768px){
+      .panel-photos{grid-template-columns:1fr 1fr;height:220px}
+      .panel-photos.two-col{height:220px}
+      .panel-photos.one-col{grid-template-columns:1fr;height:260px}
+      .pp:nth-child(3){display:none}
+    }
+
+    /* Image band */
+    #img-band{position:relative;height:420px;overflow:hidden}
+    #img-band img{width:100%;height:100%;object-fit:cover;filter:contrast(1.1) saturate(.6)}
+    #img-band::after{content:'';position:absolute;inset:0;background:rgba(14,11,8,.55)}
+
+    /* Horario */
+    #horario{background:var(--bg2)}
+    .hor-wrap{max-width:1300px;margin:0 auto;padding:6rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+    .hor-table{margin-top:2rem}
+    .hor-row{display:flex;justify-content:space-between;padding:1rem 0;border-bottom:1px solid var(--border)}
+    .hor-row:last-child{border-bottom:none}
+    .hor-day{font-family:'Bebas Neue',sans-serif;letter-spacing:.12em;font-size:.85rem;color:var(--muted)}
+    .hor-time{font-size:.85rem;color:var(--fg)}
+    .hor-time.closed{color:var(--muted);font-style:italic}
+    .hor-img{position:relative;aspect-ratio:4/3;overflow:hidden}
+    .hor-img img{width:100%;height:100%;object-fit:cover;filter:contrast(1.1) saturate(.7)}
+    .hor-img::after{content:'';position:absolute;inset:0;border:1px solid var(--border);pointer-events:none}
+
+    /* CTA */
+    #svc-cta{text-align:center;padding:8rem 2rem;max-width:700px;margin:0 auto}
+    .cta-ttl{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,4vw,3rem);line-height:1.15;margin-bottom:1.5rem}
+    .cta-ttl em{font-style:italic;color:var(--gold)}
+    .cta-sub{color:var(--muted);font-size:.95rem;margin-bottom:2.5rem;line-height:1.75}
+
+    /* Footer */
+    footer{background:var(--bg2);border-top:1px solid var(--border);padding:4.5rem 2rem 2rem;position:relative;overflow:hidden}
+    .f-wm{position:absolute;bottom:-.5rem;left:50%;transform:translateX(-50%);font-family:'Playfair Display',serif;font-size:clamp(5rem,14vw,11rem);font-weight:700;color:transparent;-webkit-text-stroke:1px rgba(201,169,97,.07);white-space:nowrap;pointer-events:none;user-select:none}
+    .f-grid{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:3rem;position:relative;z-index:1}
+    .f-logo{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--gold);margin-bottom:.85rem}
+    .f-desc{font-size:.84rem;color:var(--muted);line-height:1.75;max-width:26ch}
+    .f-col h4{font-family:'Bebas Neue',sans-serif;letter-spacing:.22em;font-size:.74rem;color:var(--muted);margin-bottom:1.25rem;font-weight:400}
+    .f-col ul{list-style:none}
+    .f-col ul li{margin-bottom:.55rem}
+    .f-col ul li a,.f-col p a{font-size:.84rem;color:var(--muted);text-decoration:none;transition:color .3s}
+    .f-col ul li a:hover,.f-col p a:hover{color:var(--gold)}
+    .f-col p{font-size:.84rem;color:var(--muted);line-height:1.75}
+    .f-bot{max-width:1300px;margin:3rem auto 0;padding-top:1.5rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:.73rem;color:var(--muted);position:relative;z-index:1;flex-wrap:wrap;gap:.5rem}
+    #fcta{position:fixed;bottom:1.5rem;right:1.5rem;z-index:900;display:none}
+    @media(max-width:768px){#fcta{display:block}}
+    .fbtn{display:flex;align-items:center;justify-content:center;width:3.4rem;height:3.4rem;background:var(--gold);border-radius:9999px;color:var(--bg);text-decoration:none;box-shadow:0 4px 20px rgba(201,169,97,.4);animation:pcta 2.2s ease-in-out infinite}
+    @keyframes pcta{0%,100%{box-shadow:0 4px 20px rgba(201,169,97,.4)}50%{box-shadow:0 4px 36px rgba(201,169,97,.7)}}
+    .rv{opacity:0;transform:translateY(32px);transition:opacity .75s ease,transform .75s ease}
+    .rv.in{opacity:1;transform:none}
+    @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+    @media(max-width:1024px){
+      .hor-wrap{grid-template-columns:1fr;gap:3rem}
+      .f-grid{grid-template-columns:1fr 1fr;gap:2.5rem}
+    }
+    @media(max-width:768px){
+      .nav-links,.nav-r .nav-tel,.nav-r .btn-res{display:none}
+      #page-head{padding:9rem 1.5rem 4rem}
+      #servicios{padding:0 1.5rem 5rem}
+      .svc-row{flex-direction:column;align-items:flex-start;gap:.75rem}
+      .svc-right{gap:1rem}
+      .hor-wrap{padding:4rem 1.5rem}
+      #svc-cta{padding:6rem 1.5rem}
+      .f-grid{grid-template-columns:1fr;gap:2rem}
+      .f-bot{flex-direction:column;text-align:center}
+    }
+  </style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<nav id="nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-in">
+    <a href="index.html" class="nav-logo">Leon's</a>
+    <ul class="nav-links">
+      <li><a href="index.html" data-es="Inicio" data-en="Home">Inicio</a></li>
+      <li><a href="servicios.html" class="active" data-es="Servicios" data-en="Services">Servicios</a></li>
+      <li><a href="equipo.html" data-es="Equipo" data-en="Team">Equipo</a></li>
+      <li><a href="contacto.html" data-es="Contacto" data-en="Contact">Contacto</a></li>
+    </ul>
+    <div class="nav-r">
+      <a href="tel:+34913866451" class="nav-tel" aria-label="Llamar">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 8.37a16 16 0 006.72 6.72l1.74-1.74a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+        <span>913 86 64 51</span>
+      </a>
+      <a href="https://wa.me/34913866451?text=Hola%2C%20me%20gustar%C3%ADa%20reservar%20una%20cita%20en%20Leon%27s%20Peluqueros." class="btn-res" target="_blank" rel="noopener" data-es="Reservar Cita" data-en="Book Now">Reservar Cita</a>
+      <button class="lang" onclick="toggleLang()" id="langBtn" aria-label="Cambiar idioma">EN</button>
+    </div>
+  </div>
+</nav>
+
+<!-- Page Header -->
+<header id="page-head">
+  <p class="lbl rv" data-es="SERVICIOS Y PRECIOS" data-en="SERVICES & PRICES">SERVICIOS Y PRECIOS</p>
+  <h1 class="ttl rv" data-es="Lo que hacemos, <em>y lo que cuesta</em>" data-en="What we do, <em>and what it costs</em>">Lo que hacemos, <em>y lo que cuesta</em></h1>
+  <p class="rv" style="color:var(--muted);font-size:.95rem;line-height:1.8;max-width:55ch;margin-top:1.5rem" data-es="Sin sorpresas. Precios claros por un trabajo honesto. Si tienes dudas sobre qué servicio te conviene, escríbenos — te orientamos sin compromiso." data-en="No surprises. Clear prices for honest work. If you're unsure which service suits you, message us — we'll advise you with no obligation.">Sin sorpresas. Precios claros por un trabajo honesto. Si tienes dudas sobre qué servicio te conviene, escríbenos — te orientamos sin compromiso.</p>
+</header>
+
+<div class="sep" role="separator"></div>
+
+<!-- Services with Tabs -->
+<section id="servicios">
+  <div class="tabs" role="tablist" aria-label="Categorías de servicio">
+    <button class="tab active" role="tab" aria-selected="true" aria-controls="panel-cortes" onclick="switchTab('cortes', this)" data-es="CORTES" data-en="CUTS">CORTES</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="panel-barba" onclick="switchTab('barba', this)" data-es="BARBA" data-en="BEARD">BARBA</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="panel-especiales" onclick="switchTab('especiales', this)" data-es="ESPECIALES" data-en="SPECIALS">ESPECIALES</button>
+  </div>
+
+  <!-- Cortes -->
+  <div id="panel-cortes" class="panel active rv" role="tabpanel" aria-labelledby="tab-cortes">
+    <div class="panel-photos">
+      <div class="pp">
+        <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=800&q=80" alt="Corte clásico en Leon's Peluqueros" width="600" height="400" loading="lazy">
+        <span class="pp-label" data-es="CORTE CLÁSICO" data-en="CLASSIC CUT">CORTE CLÁSICO</span>
+      </div>
+      <div class="pp">
+        <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=800&q=80" alt="Degradado fade profesional" width="600" height="400" loading="lazy">
+        <span class="pp-label" data-es="DEGRADADO / FADE" data-en="FADE / TAPER">DEGRADADO / FADE</span>
+      </div>
+      <div class="pp">
+        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=800&q=80" alt="Corte con acabado premium" width="600" height="400" loading="lazy">
+        <span class="pp-label" data-es="ACABADO PREMIUM" data-en="PREMIUM FINISH">ACABADO PREMIUM</span>
+      </div>
+    </div>
+    <div class="svc-list">
+      <div class="svc-row">
+        <div class="svc-info">
+          <p class="svc-name" data-es="Corte Clásico" data-en="Classic Cut">Corte Clásico</p>
+          <p class="svc-desc" data-es="Corte completo adaptado a tu estructura facial, con lavado incluido y acabado profesional." data-en="Full cut tailored to your facial structure, with wash included and professional finish.">Corte completo adaptado a tu estructura facial, con lavado incluido y acabado profesional.</p>
+        </div>
+        <div class="svc-right">
+          <span class="svc-dur" data-es="45 MIN" data-en="45 MIN">45 MIN</span>
+          <span class="svc-price">18€</span>
+        </div>
+      </div>
+      <div class="svc-row">
+        <div class="svc-info">
+          <p class="svc-name" data-es="Degradado / Fade" data-en="Fade / Taper">Degradado / Fade</p>
+          <p class="svc-desc" data-es="Degradado a máquina con transición limpia. Skin fade, high fade o taper — tú eliges." data-en="Machine fade with a clean transition. Skin fade, high fade or taper — your choice.">Degradado a máquina con transición limpia. Skin fade, high fade o taper — tú eliges.</p>
+        </div>
+        <div class="svc-right">
+          <span class="svc-dur" data-es="40 MIN" data-en="40 MIN">40 MIN</span>
+          <span class="svc-price">20€</span>
+        </div>
+      </div>
+      <div class="svc-row">
+        <div class="svc-info">
+          <p class="svc-name" data-es="Corte Infantil" data-en="Children's Cut">Corte Infantil</p>
+          <p class="svc-desc" data-es="Para los más jóvenes. Con calma, sin prisas y con el resultado que los padres valoran." data-en="For the youngest clients. Calm, unhurried and with the result parents appreciate.">Para los más jóvenes. Con calma, sin prisas y con el resultado que los padres valoran.</p>
+        </div>
+        <div class="svc-right">
+          <span class="svc-dur" data-es="30 MIN" data-en="30 MIN">30 MIN</span>
+          <span class="svc-price">14€</span>
+        </div>
+      </div>
+      <div class="svc-row">
+        <div class="svc-info">
+          <p class="svc-name" data-es="Corte + Lavado" data-en="Cut + Wash">Corte + Lavado</p>
+          <p class="svc-desc" data-es="Corte precedido de un lavado con masaje capilar. Una visita que parece un ritual." data-en="Cut preceded by a wash with scalp massage. A visit that feels like a ritual.">Corte precedido de un lavado con masaje capilar. Una visita que parece un ritual.</p>
+        </div>
+        <div class="svc-right">
+          <span class="svc-dur" data-es="55 MIN" data-en="55 MIN">55 MIN</span>
+          <span class="svc-price">22€</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barba -->
+  <div id="panel-barba" class="panel rv" role="tabpanel" aria-labelledby="tab-barba">
+    <div class="panel-photos two-col">
+      <div class="pp">
+        <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=800&q=80" alt="Arreglo de barba profesional en Leon's" width="800" height="500" loading="lazy">
+        <span class="pp-label" data-es="ARREGLO DE BARBA" data-en="BEARD TRIM">ARREGLO DE BARBA</span>
+      </div>
+      <div class="pp">
+        <img src="https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=800&q=80" alt="Afeitado a navaja clásico" width="800" height="500" loading="lazy">
+        <span class="pp-label" data-es="AFEITADO A NAVAJA" data-en="STRAIGHT RAZOR SHAVE">AFEITADO A NAVAJA</span>
+      </div>
+    </div>
+    <div class="svc-list">
+      <div class="svc-row">
+        <div class="svc-info">
+          <p class="svc-name" data-es="Arreglo de Barba" data-en="Beard Trim">Arreglo de Barba</p>
+          <p class="svc-desc" data-es="Perfilado, arreglo de líneas y acabado con productos de calidad para una barba impecable." data-en="Profiling, line clean-up and finishing with quality products for an impeccable beard.">Perfilado, arreglo de líneas y acabado con productos de calidad para una barba impecable.</p>
+        </div>
+        <div class="svc-right">
+          <span class="svc-dur" data-es="25 MIN" data-en="25 MIN">25 MIN</span>
+          <span class="svc-price">14€</span>
+        </div>
+      </div>
+      <div class="svc-row">
+        <div class="svc-info">
+          <p class="svc-name" data-es="Afeitado a Navaja" data-en="Straight Razor Shave">Afeitado a Navaja</p>
+          <p class="svc-desc" data-es="El ritual por excelencia. Toalla caliente, espuma artesanal y navaja de precisión. Un lujo accesible." data-en="The ritual par excellence. Hot towel, artisan foam and precision razor. An accessible luxury.">El ritual por excelencia. Toalla caliente, espuma artesanal y navaja de precisión. Un lujo accesible.</p>
+        </div>
+        <div class="svc-right">
+          <span class="svc-dur" data-es="35 MIN" data-en="35 MIN">35 MIN</span>
+          <span class="svc-price">22€</span>
+        </div>
+      </div>
+      <div class="svc-row">
+        <div class="svc-info">
+          <p class="svc-name" data-es="Diseño de Barba" data-en="Beard Design">Diseño de Barba</p>
+          <p class="svc-desc" data-es="Para quienes quieren definir el estilo de su barba con precisión. Incluye asesoramiento." data-en="For those who want to define their beard style with precision. Includes consultation.">Para quienes quieren definir el estilo de su barba con precisión. Incluye asesoramiento.</p>
+        </div>
+        <div class="svc-right">
+          <span class="svc-dur" data-es="40 MIN" data-en="40 MIN">40 MIN</span>
+          <span class="svc-price">18€</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Especiales -->
+  <div id="panel-especiales" class="panel rv" role="tabpanel" aria-labelledby="tab-especiales">
+    <div class="panel-photos">
+      <div class="pp">
+        <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=800&q=80" alt="Corte y barba combinado" width="600" height="400" loading="lazy">
+        <span class="pp-label" data-es="CORTE + BARBA" data-en="CUT + BEARD">CORTE + BARBA</span>
+      </div>
+      <div class="pp">
+        <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=800&q=80" alt="Experiencia completa Leon's" width="600" height="400" loading="lazy">
+        <span class="pp-label" data-es="EXPERIENCIA COMPLETA" data-en="FULL EXPERIENCE">EXPERIENCIA COMPLETA</span>
+      </div>
+      <div class="pp">
+        <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=800&q=80" alt="Interior barbería Leon's Madrid" width="600" height="400" loading="lazy">
+        <span class="pp-label" data-es="EL RITUAL" data-en="THE RITUAL">EL RITUAL</span>
+      </div>
+    </div>
+    <div class="svc-list">
+      <div class="svc-row">
+        <div class="svc-info">
+          <p class="svc-name" data-es="Corte + Barba" data-en="Cut + Beard">Corte + Barba</p>
+          <p class="svc-desc" data-es="El combo completo. Corte y arreglo de barba en una sola visita. El servicio más solicitado." data-en="The full combo. Cut and beard trim in a single visit. Our most popular service.">El combo completo. Corte y arreglo de barba en una sola visita. El servicio más solicitado.</p>
+        </div>
+        <div class="svc-right">
+          <span class="svc-dur" data-es="60 MIN" data-en="60 MIN">60 MIN</span>
+          <span class="svc-price">28€</span>
+        </div>
+      </div>
+      <div class="svc-row">
+        <div class="svc-info">
+          <p class="svc-name" data-es="Experiencia Completa" data-en="Full Experience">Experiencia Completa</p>
+          <p class="svc-desc" data-es="Lavado con masaje + corte + afeitado a navaja + acabado con productos premium. El máximo." data-en="Wash with massage + cut + straight razor shave + premium product finish. The works.">Lavado con masaje + corte + afeitado a navaja + acabado con productos premium. El máximo.</p>
+        </div>
+        <div class="svc-right">
+          <span class="svc-dur" data-es="90 MIN" data-en="90 MIN">90 MIN</span>
+          <span class="svc-price">45€</span>
+        </div>
+      </div>
+      <div class="svc-row">
+        <div class="svc-info">
+          <p class="svc-name" data-es="Bono 5 Cortes" data-en="5-Cut Bundle">Bono 5 Cortes</p>
+          <p class="svc-desc" data-es="Cinco cortes clásicos al precio de cuatro. Para quien ya sabe que vuelve." data-en="Five classic cuts at the price of four. For those who know they'll be back.">Cinco cortes clásicos al precio de cuatro. Para quien ya sabe que vuelve.</p>
+        </div>
+        <div class="svc-right">
+          <span class="svc-dur" data-es="—" data-en="—">—</span>
+          <span class="svc-price">72€</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:3.5rem;display:flex;gap:1rem;flex-wrap:wrap" class="rv">
+    <a href="https://wa.me/34913866451?text=Hola%2C%20me%20gustar%C3%ADa%20reservar%20una%20cita%20en%20Leon%27s%20Peluqueros." class="btn-p" target="_blank" rel="noopener" data-es="Reservar Cita" data-en="Book Now">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Reservar Cita
+    </a>
+    <a href="tel:+34913866451" class="btn-g" data-es="Llamar Ahora" data-en="Call Now">Llamar Ahora</a>
+  </div>
+</section>
+
+<!-- Image band -->
+<div id="img-band" role="img" aria-label="Detalle de herramientas de barbería">
+  <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=1920&q=80" alt="Herramientas de barbero en Leon's Peluqueros" width="1920" height="600" loading="lazy">
+</div>
+
+<!-- Horario -->
+<div id="horario">
+  <div class="hor-wrap">
+    <div>
+      <p class="lbl rv" data-es="DISPONIBILIDAD" data-en="AVAILABILITY">DISPONIBILIDAD</p>
+      <h2 class="ttl rv" data-es="Cuándo puedes <em>venir</em>" data-en="When you can <em>come by</em>">Cuándo puedes <em>venir</em></h2>
+      <div class="hor-table rv">
+        <div class="hor-row">
+          <span class="hor-day" data-es="LUNES" data-en="MONDAY">LUNES</span>
+          <span class="hor-time">09:00 – 20:00</span>
+        </div>
+        <div class="hor-row">
+          <span class="hor-day" data-es="MARTES" data-en="TUESDAY">MARTES</span>
+          <span class="hor-time">09:00 – 20:00</span>
+        </div>
+        <div class="hor-row">
+          <span class="hor-day" data-es="MIÉRCOLES" data-en="WEDNESDAY">MIÉRCOLES</span>
+          <span class="hor-time">09:00 – 20:00</span>
+        </div>
+        <div class="hor-row">
+          <span class="hor-day" data-es="JUEVES" data-en="THURSDAY">JUEVES</span>
+          <span class="hor-time">09:00 – 20:00</span>
+        </div>
+        <div class="hor-row">
+          <span class="hor-day" data-es="VIERNES" data-en="FRIDAY">VIERNES</span>
+          <span class="hor-time">09:00 – 20:00</span>
+        </div>
+        <div class="hor-row">
+          <span class="hor-day" data-es="SÁBADO" data-en="SATURDAY">SÁBADO</span>
+          <span class="hor-time" data-es="Consultar" data-en="By inquiry">Consultar</span>
+        </div>
+        <div class="hor-row">
+          <span class="hor-day" data-es="DOMINGO" data-en="SUNDAY">DOMINGO</span>
+          <span class="hor-time closed" data-es="Cerrado" data-en="Closed">Cerrado</span>
+        </div>
+      </div>
+    </div>
+    <div class="hor-img rv">
+      <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=800&q=80" alt="Interior de Leon's Peluqueros Madrid" width="800" height="600" loading="lazy">
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div style="background:var(--bg)">
+  <section id="svc-cta">
+    <p class="lbl rv" data-es="¿TIENES DUDAS?" data-en="HAVE QUESTIONS?">¿TIENES DUDAS?</p>
+    <h2 class="cta-ttl rv" data-es="<em>Pregúntanos</em> sin compromiso" data-en="<em>Ask us</em> with no obligation"><em>Pregúntanos</em> sin compromiso</h2>
+    <p class="cta-sub rv" data-es="Cuéntanos qué buscas y te asesoramos sobre el servicio más adecuado para ti." data-en="Tell us what you're looking for and we'll advise you on the most suitable service.">Cuéntanos qué buscas y te asesoramos sobre el servicio más adecuado para ti.</p>
+    <div class="rv" style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+      <a href="https://wa.me/34913866451?text=Hola%2C%20tengo%20una%20consulta%20sobre%20los%20servicios%20de%20Leon%27s%20Peluqueros." class="btn-p" target="_blank" rel="noopener" data-es="Consultar por WhatsApp" data-en="Ask on WhatsApp">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Consultar por WhatsApp
+      </a>
+      <a href="contacto.html" class="btn-g" data-es="Formulario de Contacto" data-en="Contact Form">Formulario de Contacto</a>
+    </div>
+  </section>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="f-wm" aria-hidden="true">LEON'S</div>
+  <div class="f-grid">
+    <div>
+      <p class="f-logo">Leon's Peluqueros</p>
+      <p class="f-desc" data-es="Barbería de oficio en Madrid. Cortes con carácter, trato con tiempo." data-en="A craftsman's barbershop in Madrid. Character cuts, time well spent.">Barbería de oficio en Madrid. Cortes con carácter, trato con tiempo.</p>
+    </div>
+    <div class="f-col">
+      <h4 data-es="NAVEGAR" data-en="NAVIGATE">NAVEGAR</h4>
+      <ul>
+        <li><a href="index.html" data-es="Inicio" data-en="Home">Inicio</a></li>
+        <li><a href="servicios.html" data-es="Servicios" data-en="Services">Servicios</a></li>
+        <li><a href="equipo.html" data-es="Equipo" data-en="Team">Equipo</a></li>
+        <li><a href="contacto.html" data-es="Contacto" data-en="Contact">Contacto</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4 data-es="HORARIO" data-en="HOURS">HORARIO</h4>
+      <p data-es="Lunes – Viernes<br>09:00 – 20:00<br><br>Sáb. y Dom.<br>Consultar" data-en="Mon – Fri<br>9:00 AM – 8:00 PM<br><br>Sat & Sun<br>By inquiry">Lunes – Viernes<br>09:00 – 20:00<br><br>Sáb. y Dom.<br>Consultar</p>
+    </div>
+    <div class="f-col">
+      <h4 data-es="CONTACTO" data-en="CONTACT">CONTACTO</h4>
+      <p>Av. de Betanzos, 53<br>28029 Madrid<br><br><a href="tel:+34913866451">+34 913 86 64 51</a><br><a href="mailto:info@leonspecluqueros.com">info@leonspecluqueros.com</a></p>
+    </div>
+    <div class="f-col">
+      <h4 data-es="SÍGUENOS" data-en="FOLLOW US">SÍGUENOS</h4>
+      <ul>
+        <li><a href="https://www.instagram.com/leonspecluqueros" target="_blank" rel="noopener" aria-label="Instagram de Leon's Peluqueros">Instagram</a></li>
+        <li><a href="https://www.tiktok.com/@leonspecluqueros" target="_blank" rel="noopener" aria-label="TikTok de Leon's Peluqueros">TikTok</a></li>
+        <li><a href="https://www.facebook.com/leonspecluqueros" target="_blank" rel="noopener" aria-label="Facebook de Leon's Peluqueros">Facebook</a></li>
+        <li><a href="https://wa.me/34913866451" target="_blank" rel="noopener" aria-label="WhatsApp de Leon's Peluqueros">WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="f-bot">
+    <span>© 2025 Leon's Peluqueros. <span data-es="Todos los derechos reservados." data-en="All rights reserved.">Todos los derechos reservados.</span></span>
+    <span>Av. de Betanzos, 53 · Fuencarral-El Pardo · 28029 Madrid</span>
+  </div>
+</footer>
+
+<div id="fcta">
+  <a href="https://wa.me/34913866451?text=Hola%2C%20me%20gustar%C3%ADa%20reservar%20una%20cita%20en%20Leon%27s%20Peluqueros." class="fbtn" target="_blank" rel="noopener" aria-label="Reservar cita por WhatsApp">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+</div>
+
+<script>
+let lang = localStorage.getItem('leons-lang') || 'es';
+function applyLang(l) {
+  document.querySelectorAll('[data-es]').forEach(el => { el.innerHTML = l === 'es' ? el.dataset.es : el.dataset.en; });
+  document.getElementById('langBtn').textContent = l === 'es' ? 'EN' : 'ES';
+  document.documentElement.lang = l === 'es' ? 'es' : 'en';
+}
+function toggleLang() { lang = lang === 'es' ? 'en' : 'es'; localStorage.setItem('leons-lang', lang); applyLang(lang); }
+applyLang(lang);
+
+function switchTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+  document.getElementById('panel-' + id).classList.add('active');
+  btn.classList.add('active');
+  btn.setAttribute('aria-selected', 'true');
+}
+
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 80); }, { passive: true });
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.07, rootMargin: '0px 0px -30px 0px' });
+setTimeout(() => { document.querySelectorAll('.rv').forEach(el => io.observe(el)); }, 50);
+</script>
+</body>
+</html>

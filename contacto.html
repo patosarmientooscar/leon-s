@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto — Leon's Peluqueros Madrid</title>
+  <meta name="description" content="Contacta con Leon's Peluqueros en Madrid. Reserva por WhatsApp, llámanos o escríbenos. Av. de Betanzos 53, Fuencarral-El Pardo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root{--bg:#0E0B08;--bg2:#1A1612;--fg:#F5EFE6;--muted:#A89B86;--gold:#C9A961;--border:rgba(201,169,97,0.2)}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{background:var(--bg);color:var(--fg)}
+    body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--fg);overflow-x:hidden}
+    .grain{position:fixed;inset:-50%;width:200%;height:200%;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.03;pointer-events:none;z-index:9999;mix-blend-mode:overlay}
+
+    /* Navbar */
+    #nav{position:fixed;top:1.5rem;left:50%;transform:translateX(-50%);z-index:1000;width:calc(100% - 3rem);max-width:1100px}
+    .nav-in{display:flex;align-items:center;gap:1.5rem;padding:.7rem 1.25rem;border:1px solid rgba(201,169,97,.15);border-radius:9999px;background:rgba(14,11,8,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background .4s,border-color .4s}
+    #nav.scrolled .nav-in{background:rgba(14,11,8,.92);border-color:rgba(201,169,97,.3)}
+    .nav-logo{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--gold);text-decoration:none;flex-shrink:0}
+    .nav-links{display:flex;gap:1.75rem;list-style:none;flex:1;justify-content:center}
+    .nav-links a{font-family:'Bebas Neue',sans-serif;letter-spacing:.12em;font-size:.85rem;color:var(--muted);text-decoration:none;transition:color .3s}
+    .nav-links a:hover,.nav-links a.active{color:var(--fg)}
+    .nav-r{display:flex;align-items:center;gap:.75rem;flex-shrink:0}
+    .nav-tel{display:flex;align-items:center;gap:.4rem;font-size:.78rem;color:var(--muted);text-decoration:none;transition:color .3s}
+    .nav-tel:hover{color:var(--gold)}
+    .btn-res{font-family:'Bebas Neue',sans-serif;letter-spacing:.1em;font-size:.82rem;padding:.45rem 1.2rem;border:1px solid var(--gold);color:var(--gold);border-radius:9999px;text-decoration:none;transition:all .3s;white-space:nowrap}
+    .btn-res:hover{background:var(--gold);color:var(--bg)}
+    .lang{font-family:'Bebas Neue',sans-serif;font-size:.78rem;letter-spacing:.1em;color:var(--muted);background:none;border:none;cursor:pointer;padding:.25rem .4rem;transition:color .3s}
+    .lang:hover{color:var(--gold)}
+
+    /* Buttons */
+    .btn-p{display:inline-flex;align-items:center;gap:.5rem;font-family:'Bebas Neue',sans-serif;letter-spacing:.12em;font-size:.9rem;padding:.85rem 2rem;background:var(--gold);color:var(--bg);border-radius:9999px;text-decoration:none;transition:transform .3s,box-shadow .3s;border:none;cursor:pointer}
+    .btn-p:hover{transform:scale(1.03);box-shadow:0 0 28px rgba(201,169,97,.4)}
+    .btn-g{display:inline-flex;align-items:center;gap:.5rem;font-family:'Bebas Neue',sans-serif;letter-spacing:.12em;font-size:.9rem;padding:.85rem 2rem;border:1px solid rgba(245,239,230,.3);color:var(--fg);border-radius:9999px;text-decoration:none;transition:all .3s}
+    .btn-g:hover{border-color:var(--fg);background:rgba(245,239,230,.05);transform:scale(1.03)}
+
+    /* Shared */
+    .sep{height:1px;background:var(--border)}
+    .lbl{font-family:'Bebas Neue',sans-serif;font-size:.78rem;letter-spacing:.32em;color:var(--gold);margin-bottom:1.25rem}
+    .ttl{font-family:'Playfair Display',serif;font-size:clamp(2rem,4.5vw,3.75rem);line-height:1.1;font-weight:700}
+    .ttl em{font-style:italic;color:var(--gold)}
+
+    /* Page header */
+    #page-head{padding:12rem 3rem 6rem;max-width:1300px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:end}
+    .ph-left h1{font-family:'Playfair Display',serif;font-size:clamp(3rem,7vw,6rem);line-height:1.04;font-weight:700}
+    .ph-left h1 em{font-style:italic;color:var(--gold)}
+    .ph-right p{color:var(--muted);line-height:1.8;font-size:.95rem;max-width:44ch}
+
+    /* Contact grid */
+    #contacto{padding:0 3rem 8rem;max-width:1300px;margin:0 auto;display:grid;grid-template-columns:1fr 1.4fr;gap:5rem}
+
+    /* Info column */
+    .info-block{margin-bottom:3rem}
+    .info-block:last-child{margin-bottom:0}
+    .info-icon{color:var(--gold);margin-bottom:.85rem}
+    .info-title{font-family:'Bebas Neue',sans-serif;letter-spacing:.2em;font-size:.78rem;color:var(--muted);margin-bottom:.5rem}
+    .info-val{font-size:.9rem;color:var(--fg);line-height:1.7}
+    .info-val a{color:var(--fg);text-decoration:none;transition:color .3s}
+    .info-val a:hover{color:var(--gold)}
+    .info-val .closed{color:var(--muted);font-style:italic}
+
+    /* WhatsApp big button */
+    .wa-big{display:flex;align-items:center;gap:1rem;padding:1.25rem 1.75rem;background:rgba(37,211,102,.08);border:1px solid rgba(37,211,102,.2);border-radius:4px;text-decoration:none;transition:background .3s,border-color .3s;margin-top:2rem}
+    .wa-big:hover{background:rgba(37,211,102,.14);border-color:rgba(37,211,102,.4)}
+    .wa-big-icon{color:#25D366;flex-shrink:0}
+    .wa-big-text strong{display:block;font-family:'Bebas Neue',sans-serif;letter-spacing:.12em;font-size:.9rem;color:var(--fg);margin-bottom:.2rem}
+    .wa-big-text span{font-size:.8rem;color:var(--muted)}
+
+    /* Form column */
+    .form-wrap{}
+    .form-title{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:700;margin-bottom:2rem}
+    .form-title em{font-style:italic;color:var(--gold)}
+    .field{margin-bottom:1.5rem}
+    .field label{display:block;font-family:'Bebas Neue',sans-serif;letter-spacing:.15em;font-size:.72rem;color:var(--muted);margin-bottom:.5rem}
+    .field input,.field select,.field textarea{width:100%;background:var(--bg2);border:1px solid var(--border);color:var(--fg);font-family:'Inter',sans-serif;font-size:.9rem;padding:.85rem 1rem;outline:none;transition:border-color .3s;border-radius:0;appearance:none;-webkit-appearance:none}
+    .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
+    .field textarea{resize:vertical;min-height:120px}
+    .field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23A89B86' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;padding-right:2.5rem;cursor:pointer}
+    .field-error{display:none;font-size:.75rem;color:var(--gold);margin-top:.35rem}
+    .field.invalid .field-error{display:block}
+    .field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--gold)}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+    .form-submit{margin-top:.5rem}
+    .form-note{font-size:.78rem;color:var(--muted);margin-top:1rem;line-height:1.6}
+
+    /* Map */
+    #mapa-full{background:var(--bg2);border-top:1px solid var(--border)}
+    .map-grid{display:grid;grid-template-columns:1fr 1fr;min-height:500px}
+    .map-info{padding:5rem 4rem;display:flex;flex-direction:column;justify-content:center}
+    .map-info .ttl{margin-bottom:2rem}
+    .map-det{display:flex;gap:1rem;margin-bottom:1.75rem;align-items:flex-start}
+    .map-ico{color:var(--gold);min-width:1.2rem;margin-top:.2rem}
+    .map-txt{font-size:.88rem;color:var(--muted);line-height:1.65}
+    .map-txt strong{display:block;font-family:'Bebas Neue',sans-serif;letter-spacing:.15em;font-size:.74rem;color:var(--fg);margin-bottom:.3rem;font-weight:400}
+    .map-txt a{color:var(--muted);text-decoration:none}
+    .map-emb{position:relative;overflow:hidden}
+    .map-emb iframe{width:100%;height:100%;min-height:500px;border:none;filter:grayscale(.85) contrast(1.05);display:block}
+    .map-emb::after{content:'';position:absolute;inset:0;background:rgba(14,11,8,.1);mix-blend-mode:multiply;pointer-events:none}
+
+    /* Footer */
+    footer{background:var(--bg2);border-top:1px solid var(--border);padding:4.5rem 2rem 2rem;position:relative;overflow:hidden}
+    .f-wm{position:absolute;bottom:-.5rem;left:50%;transform:translateX(-50%);font-family:'Playfair Display',serif;font-size:clamp(5rem,14vw,11rem);font-weight:700;color:transparent;-webkit-text-stroke:1px rgba(201,169,97,.07);white-space:nowrap;pointer-events:none;user-select:none}
+    .f-grid{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:3rem;position:relative;z-index:1}
+    .f-logo{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--gold);margin-bottom:.85rem}
+    .f-desc{font-size:.84rem;color:var(--muted);line-height:1.75;max-width:26ch}
+    .f-col h4{font-family:'Bebas Neue',sans-serif;letter-spacing:.22em;font-size:.74rem;color:var(--muted);margin-bottom:1.25rem;font-weight:400}
+    .f-col ul{list-style:none}
+    .f-col ul li{margin-bottom:.55rem}
+    .f-col ul li a,.f-col p a{font-size:.84rem;color:var(--muted);text-decoration:none;transition:color .3s}
+    .f-col ul li a:hover,.f-col p a:hover{color:var(--gold)}
+    .f-col p{font-size:.84rem;color:var(--muted);line-height:1.75}
+    .f-bot{max-width:1300px;margin:3rem auto 0;padding-top:1.5rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:.73rem;color:var(--muted);position:relative;z-index:1;flex-wrap:wrap;gap:.5rem}
+    #fcta{position:fixed;bottom:1.5rem;right:1.5rem;z-index:900;display:none}
+    @media(max-width:768px){#fcta{display:block}}
+    .fbtn{display:flex;align-items:center;justify-content:center;width:3.4rem;height:3.4rem;background:var(--gold);border-radius:9999px;color:var(--bg);text-decoration:none;box-shadow:0 4px 20px rgba(201,169,97,.4);animation:pcta 2.2s ease-in-out infinite}
+    @keyframes pcta{0%,100%{box-shadow:0 4px 20px rgba(201,169,97,.4)}50%{box-shadow:0 4px 36px rgba(201,169,97,.7)}}
+    .rv{opacity:0;transform:translateY(32px);transition:opacity .75s ease,transform .75s ease}
+    .rv.in{opacity:1;transform:none}
+    .rv-l{opacity:0;transform:translateX(-45px);transition:opacity .75s ease,transform .75s ease}
+    .rv-l.in{opacity:1;transform:none}
+    @media(prefers-reduced-motion:reduce){.rv,.rv-l{opacity:1;transform:none;transition:none}}
+
+    @media(max-width:1024px){
+      #page-head{grid-template-columns:1fr;gap:2rem;padding:10rem 2rem 5rem}
+      #contacto{grid-template-columns:1fr;gap:4rem;padding:0 2rem 6rem}
+      .map-grid{grid-template-columns:1fr}
+      .f-grid{grid-template-columns:1fr 1fr;gap:2.5rem}
+    }
+    @media(max-width:768px){
+      .nav-links,.nav-r .nav-tel,.nav-r .btn-res{display:none}
+      #page-head{padding:9rem 1.5rem 4rem}
+      #contacto{padding:0 1.5rem 5rem}
+      .map-info{padding:3.5rem 1.5rem}
+      .form-row{grid-template-columns:1fr}
+      .f-grid{grid-template-columns:1fr;gap:2rem}
+      .f-bot{flex-direction:column;text-align:center}
+    }
+  </style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<nav id="nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-in">
+    <a href="index.html" class="nav-logo">Leon's</a>
+    <ul class="nav-links">
+      <li><a href="index.html" data-es="Inicio" data-en="Home">Inicio</a></li>
+      <li><a href="servicios.html" data-es="Servicios" data-en="Services">Servicios</a></li>
+      <li><a href="equipo.html" data-es="Equipo" data-en="Team">Equipo</a></li>
+      <li><a href="contacto.html" class="active" data-es="Contacto" data-en="Contact">Contacto</a></li>
+    </ul>
+    <div class="nav-r">
+      <a href="tel:+34913866451" class="nav-tel" aria-label="Llamar">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 8.37a16 16 0 006.72 6.72l1.74-1.74a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+        <span>913 86 64 51</span>
+      </a>
+      <a href="https://wa.me/34913866451?text=Hola%2C%20me%20gustar%C3%ADa%20reservar%20una%20cita%20en%20Leon%27s%20Peluqueros." class="btn-res" target="_blank" rel="noopener" data-es="Reservar Cita" data-en="Book Now">Reservar Cita</a>
+      <button class="lang" onclick="toggleLang()" id="langBtn" aria-label="Cambiar idioma">EN</button>
+    </div>
+  </div>
+</nav>
+
+<!-- Page Header -->
+<header id="page-head">
+  <div class="ph-left">
+    <p class="lbl rv" data-es="CONTACTO" data-en="CONTACT">CONTACTO</p>
+    <h1 class="rv">
+      <span data-es="Hablemos" data-en="Let's">Hablemos</span><br>
+      <em data-es="sin rodeos" data-en="talk">sin rodeos</em>
+    </h1>
+  </div>
+  <div class="ph-right">
+    <p class="rv" data-es="Puedes escribirnos por WhatsApp, llamarnos directamente o usar el formulario. La forma más rápida es siempre el teléfono." data-en="You can message us on WhatsApp, call us directly, or use the form. The fastest way is always the phone.">Puedes escribirnos por WhatsApp, llamarnos directamente o usar el formulario. La forma más rápida es siempre el teléfono.</p>
+    <div style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap" class="rv">
+      <a href="tel:+34913866451" class="btn-p" data-es="Llamar Ahora" data-en="Call Now">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 8.37a16 16 0 006.72 6.72l1.74-1.74a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+        +34 913 86 64 51
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="sep" role="separator"></div>
+
+<!-- Contact body -->
+<div id="contacto">
+
+  <!-- Info column -->
+  <div>
+    <div class="info-block rv-l">
+      <div class="info-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <p class="info-title" data-es="DIRECCIÓN" data-en="ADDRESS">DIRECCIÓN</p>
+      <p class="info-val">
+        Av. de Betanzos, 53<br>
+        Fuencarral-El Pardo<br>
+        28029 Madrid
+      </p>
+    </div>
+
+    <div class="info-block rv-l">
+      <div class="info-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 8.37a16 16 0 006.72 6.72l1.74-1.74a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+      </div>
+      <p class="info-title" data-es="TELÉFONO" data-en="PHONE">TELÉFONO</p>
+      <p class="info-val"><a href="tel:+34913866451">+34 913 86 64 51</a></p>
+    </div>
+
+    <div class="info-block rv-l">
+      <div class="info-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </div>
+      <p class="info-title" data-es="EMAIL" data-en="EMAIL">EMAIL</p>
+      <p class="info-val"><a href="mailto:info@leonspecluqueros.com">info@leonspecluqueros.com</a></p>
+    </div>
+
+    <div class="info-block rv-l">
+      <div class="info-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      </div>
+      <p class="info-title" data-es="REDES SOCIALES" data-en="SOCIAL MEDIA">REDES SOCIALES</p>
+      <p class="info-val">
+        <a href="https://www.instagram.com/leonspecluqueros" target="_blank" rel="noopener">Instagram</a><br>
+        <a href="https://www.tiktok.com/@leonspecluqueros" target="_blank" rel="noopener">TikTok</a><br>
+        <a href="https://www.facebook.com/leonspecluqueros" target="_blank" rel="noopener">Facebook</a>
+      </p>
+    </div>
+
+    <div class="info-block rv-l">
+      <div class="info-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <p class="info-title" data-es="HORARIO" data-en="HOURS">HORARIO</p>
+      <p class="info-val">
+        <span data-es="Lun – Vie: 09:00 – 20:00" data-en="Mon – Fri: 9:00 AM – 8:00 PM">Lun – Vie: 09:00 – 20:00</span><br>
+        <span data-es="Sábado: Consultar" data-en="Saturday: By inquiry">Sábado: Consultar</span><br>
+        <span class="closed" data-es="Domingo: Cerrado" data-en="Sunday: Closed">Domingo: Cerrado</span>
+      </p>
+    </div>
+
+    <div class="rv-l">
+      <p class="info-title" data-es="O ESCRÍBENOS DIRECTAMENTE" data-en="OR WRITE TO US DIRECTLY">O ESCRÍBENOS DIRECTAMENTE</p>
+      <a href="https://wa.me/34913866451?text=Hola%2C%20me%20gustar%C3%ADa%20reservar%20una%20cita%20en%20Leon%27s%20Peluqueros." class="wa-big" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
+        <div class="wa-big-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </div>
+        <div class="wa-big-text">
+          <strong data-es="Escribir por WhatsApp" data-en="Message on WhatsApp">Escribir por WhatsApp</strong>
+          <span data-es="Respuesta rápida · +34 913 86 64 51" data-en="Quick response · +34 913 86 64 51">Respuesta rápida · +34 913 86 64 51</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Form column -->
+  <div class="form-wrap rv">
+    <h2 class="form-title" data-es="Escríbenos un <em>mensaje</em>" data-en="Send us a <em>message</em>">Escríbenos un <em>mensaje</em></h2>
+    <form id="cform" novalidate>
+      <div class="form-row">
+        <div class="field" id="f-nombre">
+          <label for="nombre" data-es="NOMBRE *" data-en="NAME *">NOMBRE *</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" autocomplete="name" required>
+          <p class="field-error" data-es="Por favor, introduce tu nombre." data-en="Please enter your name.">Por favor, introduce tu nombre.</p>
+        </div>
+        <div class="field" id="f-telefono">
+          <label for="telefono" data-es="TELÉFONO *" data-en="PHONE *">TELÉFONO *</label>
+          <input type="tel" id="telefono" name="telefono" placeholder="+34 6XX XXX XXX" autocomplete="tel" required>
+          <p class="field-error" data-es="Por favor, introduce tu teléfono." data-en="Please enter your phone number.">Por favor, introduce tu teléfono.</p>
+        </div>
+      </div>
+      <div class="field" id="f-servicio">
+        <label for="servicio" data-es="SERVICIO DE INTERÉS" data-en="SERVICE OF INTEREST">SERVICIO DE INTERÉS</label>
+        <select id="servicio" name="servicio">
+          <option value="" data-es="Seleccionar servicio..." data-en="Select a service...">Seleccionar servicio...</option>
+          <option value="Corte Clásico" data-es="Corte Clásico" data-en="Classic Cut">Corte Clásico</option>
+          <option value="Degradado / Fade" data-es="Degradado / Fade" data-en="Fade / Taper">Degradado / Fade</option>
+          <option value="Arreglo de Barba" data-es="Arreglo de Barba" data-en="Beard Trim">Arreglo de Barba</option>
+          <option value="Afeitado a Navaja" data-es="Afeitado a Navaja" data-en="Straight Razor Shave">Afeitado a Navaja</option>
+          <option value="Corte + Barba" data-es="Corte + Barba" data-en="Cut + Beard">Corte + Barba</option>
+          <option value="Experiencia Completa" data-es="Experiencia Completa" data-en="Full Experience">Experiencia Completa</option>
+          <option value="Otro" data-es="Otro / Consulta" data-en="Other / Enquiry">Otro / Consulta</option>
+        </select>
+      </div>
+      <div class="field" id="f-fecha">
+        <label for="fecha" data-es="FECHA PREFERIDA" data-en="PREFERRED DATE">FECHA PREFERIDA</label>
+        <input type="date" id="fecha" name="fecha">
+      </div>
+      <div class="field" id="f-mensaje">
+        <label for="mensaje" data-es="MENSAJE *" data-en="MESSAGE *">MENSAJE *</label>
+        <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos qué necesitas..." required></textarea>
+        <p class="field-error" data-es="Por favor, escribe tu mensaje." data-en="Please write your message.">Por favor, escribe tu mensaje.</p>
+      </div>
+      <div class="form-submit">
+        <button type="submit" class="btn-p" style="width:100%;justify-content:center" data-es="Enviar Mensaje" data-en="Send Message">Enviar Mensaje</button>
+      </div>
+      <p class="form-note" data-es="Al enviar se abrirá tu cliente de correo con el mensaje listo para enviar. También puedes escribirnos directamente por WhatsApp." data-en="Submitting will open your email client with the message ready to send. You can also write to us directly on WhatsApp.">Al enviar se abrirá tu cliente de correo con el mensaje listo para enviar. También puedes escribirnos directamente por WhatsApp.</p>
+    </form>
+  </div>
+
+</div>
+
+<!-- Map -->
+<div id="mapa-full">
+  <div class="map-grid">
+    <div class="map-info">
+      <p class="lbl rv" data-es="CÓMO LLEGAR" data-en="HOW TO FIND US">CÓMO LLEGAR</p>
+      <h2 class="ttl rv" data-es="Estamos en <em>Fuencarral</em>" data-en="We're in <em>Fuencarral</em>">Estamos en <em>Fuencarral</em></h2>
+      <div class="sep rv" style="margin:2rem 0" aria-hidden="true"></div>
+      <div class="map-det rv">
+        <svg class="map-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <div class="map-txt"><strong data-es="DIRECCIÓN" data-en="ADDRESS">DIRECCIÓN</strong>Av. de Betanzos, 53<br>Fuencarral-El Pardo, 28029 Madrid</div>
+      </div>
+      <div class="map-det rv">
+        <svg class="map-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        <div class="map-txt"><strong data-es="METRO MÁS CERCANO" data-en="NEAREST METRO">METRO MÁS CERCANO</strong><span data-es="Begoña (Línea 10) · 5 min a pie" data-en="Begoña (Line 10) · 5 min walk">Begoña (Línea 10) · 5 min a pie</span></div>
+      </div>
+      <div class="rv" style="margin-top:2rem">
+        <a href="https://www.google.com/maps/dir/?api=1&destination=Av.+de+Betanzos+53+Fuencarral-El+Pardo+Madrid" target="_blank" rel="noopener" class="btn-p" style="display:inline-flex" data-es="Abrir en Google Maps" data-en="Open in Google Maps">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+          Abrir en Google Maps
+        </a>
+      </div>
+    </div>
+    <div class="map-emb">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3035.1!2d-3.7124904!3d40.4779104!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd422913c358d52b%3A0xc77062e93dd54c68!2sLeon%C2%B4s%20Peluqueros!5e0!3m2!1ses!2ses!4v1694000000000!5m2!1ses!2ses" width="100%" height="500" style="border:0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Ubicación de Leon's Peluqueros en Google Maps"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="f-wm" aria-hidden="true">LEON'S</div>
+  <div class="f-grid">
+    <div>
+      <p class="f-logo">Leon's Peluqueros</p>
+      <p class="f-desc" data-es="Barbería de oficio en Madrid. Cortes con carácter, trato con tiempo." data-en="A craftsman's barbershop in Madrid. Character cuts, time well spent.">Barbería de oficio en Madrid. Cortes con carácter, trato con tiempo.</p>
+    </div>
+    <div class="f-col">
+      <h4 data-es="NAVEGAR" data-en="NAVIGATE">NAVEGAR</h4>
+      <ul>
+        <li><a href="index.html" data-es="Inicio" data-en="Home">Inicio</a></li>
+        <li><a href="servicios.html" data-es="Servicios" data-en="Services">Servicios</a></li>
+        <li><a href="equipo.html" data-es="Equipo" data-en="Team">Equipo</a></li>
+        <li><a href="contacto.html" data-es="Contacto" data-en="Contact">Contacto</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4 data-es="HORARIO" data-en="HOURS">HORARIO</h4>
+      <p data-es="Lunes – Viernes<br>09:00 – 20:00<br><br>Sáb. y Dom.<br>Consultar" data-en="Mon – Fri<br>9:00 AM – 8:00 PM<br><br>Sat & Sun<br>By inquiry">Lunes – Viernes<br>09:00 – 20:00<br><br>Sáb. y Dom.<br>Consultar</p>
+    </div>
+    <div class="f-col">
+      <h4 data-es="CONTACTO" data-en="CONTACT">CONTACTO</h4>
+      <p>Av. de Betanzos, 53<br>28029 Madrid<br><br><a href="tel:+34913866451">+34 913 86 64 51</a><br><a href="mailto:info@leonspecluqueros.com">info@leonspecluqueros.com</a></p>
+    </div>
+    <div class="f-col">
+      <h4 data-es="SÍGUENOS" data-en="FOLLOW US">SÍGUENOS</h4>
+      <ul>
+        <li><a href="https://www.instagram.com/leonspecluqueros" target="_blank" rel="noopener" aria-label="Instagram de Leon's Peluqueros">Instagram</a></li>
+        <li><a href="https://www.tiktok.com/@leonspecluqueros" target="_blank" rel="noopener" aria-label="TikTok de Leon's Peluqueros">TikTok</a></li>
+        <li><a href="https://www.facebook.com/leonspecluqueros" target="_blank" rel="noopener" aria-label="Facebook de Leon's Peluqueros">Facebook</a></li>
+        <li><a href="https://wa.me/34913866451" target="_blank" rel="noopener" aria-label="WhatsApp de Leon's Peluqueros">WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="f-bot">
+    <span>© 2025 Leon's Peluqueros. <span data-es="Todos los derechos reservados." data-en="All rights reserved.">Todos los derechos reservados.</span></span>
+    <span>Av. de Betanzos, 53 · Fuencarral-El Pardo · 28029 Madrid</span>
+  </div>
+</footer>
+
+<div id="fcta">
+  <a href="https://wa.me/34913866451?text=Hola%2C%20me%20gustar%C3%ADa%20reservar%20una%20cita%20en%20Leon%27s%20Peluqueros." class="fbtn" target="_blank" rel="noopener" aria-label="Reservar cita por WhatsApp">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+</div>
+
+<script>
+// Language
+let lang = localStorage.getItem('leons-lang') || 'es';
+function applyLang(l) {
+  document.querySelectorAll('[data-es]').forEach(el => { el.innerHTML = l === 'es' ? el.dataset.es : el.dataset.en; });
+  document.getElementById('langBtn').textContent = l === 'es' ? 'EN' : 'ES';
+  document.documentElement.lang = l === 'es' ? 'es' : 'en';
+}
+function toggleLang() { lang = lang === 'es' ? 'en' : 'es'; localStorage.setItem('leons-lang', lang); applyLang(lang); }
+applyLang(lang);
+
+// Navbar
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 80); }, { passive: true });
+
+// Contact form → mailto
+document.getElementById('cform').addEventListener('submit', function(e) {
+  e.preventDefault();
+  let valid = true;
+  const nombre = document.getElementById('nombre');
+  const telefono = document.getElementById('telefono');
+  const mensaje = document.getElementById('mensaje');
+  [['f-nombre', nombre], ['f-telefono', telefono], ['f-mensaje', mensaje]].forEach(([id, el]) => {
+    const field = document.getElementById(id);
+    if (!el.value.trim()) { field.classList.add('invalid'); valid = false; }
+    else { field.classList.remove('invalid'); }
+  });
+  if (!valid) return;
+  const servicio = document.getElementById('servicio').value;
+  const fecha = document.getElementById('fecha').value;
+  const subject = encodeURIComponent('Consulta desde la web — Leon\'s Peluqueros');
+  const body = encodeURIComponent(
+    'Nombre: ' + nombre.value + '\nTeléfono: ' + telefono.value + '\n' +
+    (servicio ? 'Servicio: ' + servicio + '\n' : '') +
+    (fecha ? 'Fecha preferida: ' + fecha + '\n' : '') +
+    '\nMensaje:\n' + mensaje.value
+  );
+  window.location.href = 'mailto:info@leonspecluqueros.com?subject=' + subject + '&body=' + body;
+});
+['nombre','telefono','mensaje'].forEach(id => {
+  document.getElementById(id).addEventListener('input', () => { document.getElementById('f-' + id).classList.remove('invalid'); });
+});
+
+// Scroll reveals
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.07, rootMargin: '0px 0px -30px 0px' });
+setTimeout(() => { document.querySelectorAll('.rv, .rv-l').forEach(el => io.observe(el)); }, 50);
+</script>
+</body>
+</html>

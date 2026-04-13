@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Equipo — Leon's Peluqueros Madrid</title>
+  <meta name="description" content="Conoce al equipo de barberos de Leon's Peluqueros en Madrid. Maestros del corte con vocación y oficio.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root{--bg:#0E0B08;--bg2:#1A1612;--fg:#F5EFE6;--muted:#A89B86;--gold:#C9A961;--border:rgba(201,169,97,0.2)}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{background:var(--bg);color:var(--fg)}
+    body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--fg);overflow-x:hidden}
+    .grain{position:fixed;inset:-50%;width:200%;height:200%;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.03;pointer-events:none;z-index:9999;mix-blend-mode:overlay}
+
+    /* Navbar */
+    #nav{position:fixed;top:1.5rem;left:50%;transform:translateX(-50%);z-index:1000;width:calc(100% - 3rem);max-width:1100px}
+    .nav-in{display:flex;align-items:center;gap:1.5rem;padding:.7rem 1.25rem;border:1px solid rgba(201,169,97,.15);border-radius:9999px;background:rgba(14,11,8,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background .4s,border-color .4s}
+    #nav.scrolled .nav-in{background:rgba(14,11,8,.92);border-color:rgba(201,169,97,.3)}
+    .nav-logo{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--gold);text-decoration:none;flex-shrink:0}
+    .nav-links{display:flex;gap:1.75rem;list-style:none;flex:1;justify-content:center}
+    .nav-links a{font-family:'Bebas Neue',sans-serif;letter-spacing:.12em;font-size:.85rem;color:var(--muted);text-decoration:none;transition:color .3s}
+    .nav-links a:hover,.nav-links a.active{color:var(--fg)}
+    .nav-r{display:flex;align-items:center;gap:.75rem;flex-shrink:0}
+    .nav-tel{display:flex;align-items:center;gap:.4rem;font-size:.78rem;color:var(--muted);text-decoration:none;transition:color .3s}
+    .nav-tel:hover{color:var(--gold)}
+    .btn-res{font-family:'Bebas Neue',sans-serif;letter-spacing:.1em;font-size:.82rem;padding:.45rem 1.2rem;border:1px solid var(--gold);color:var(--gold);border-radius:9999px;text-decoration:none;transition:all .3s;white-space:nowrap}
+    .btn-res:hover{background:var(--gold);color:var(--bg)}
+    .lang{font-family:'Bebas Neue',sans-serif;font-size:.78rem;letter-spacing:.1em;color:var(--muted);background:none;border:none;cursor:pointer;padding:.25rem .4rem;transition:color .3s}
+    .lang:hover{color:var(--gold)}
+
+    /* Buttons */
+    .btn-p{display:inline-flex;align-items:center;gap:.5rem;font-family:'Bebas Neue',sans-serif;letter-spacing:.12em;font-size:.9rem;padding:.85rem 2rem;background:var(--gold);color:var(--bg);border-radius:9999px;text-decoration:none;transition:transform .3s,box-shadow .3s;border:none;cursor:pointer}
+    .btn-p:hover{transform:scale(1.03);box-shadow:0 0 28px rgba(201,169,97,.4)}
+    .btn-g{display:inline-flex;align-items:center;gap:.5rem;font-family:'Bebas Neue',sans-serif;letter-spacing:.12em;font-size:.9rem;padding:.85rem 2rem;border:1px solid rgba(245,239,230,.3);color:var(--fg);border-radius:9999px;text-decoration:none;transition:all .3s}
+    .btn-g:hover{border-color:var(--fg);background:rgba(245,239,230,.05);transform:scale(1.03)}
+
+    /* Page header */
+    #page-head{padding:12rem 3rem 6rem;max-width:1300px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:end}
+    .ph-left .lbl{font-family:'Bebas Neue',sans-serif;font-size:.78rem;letter-spacing:.32em;color:var(--gold);margin-bottom:1.25rem}
+    .ph-left h1{font-family:'Playfair Display',serif;font-size:clamp(3rem,7vw,6rem);line-height:1.04;font-weight:700}
+    .ph-left h1 em{font-style:italic;color:var(--gold)}
+    .ph-right p{color:var(--muted);line-height:1.8;font-size:.95rem;max-width:44ch}
+
+    /* Separator */
+    .sep{height:1px;background:var(--border)}
+
+    /* Shop photo band */
+    #shop-band{position:relative;height:480px;overflow:hidden;margin-bottom:0}
+    #shop-band img{width:100%;height:100%;object-fit:cover;filter:contrast(1.1) saturate(.65)}
+    #shop-band::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(14,11,8,.75) 0%,rgba(14,11,8,.1) 60%)}
+    .band-text{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:4rem 5rem;max-width:680px}
+    .band-text .lbl{font-family:'Bebas Neue',sans-serif;font-size:.78rem;letter-spacing:.32em;color:var(--gold);margin-bottom:1rem}
+    .band-text h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.25rem);line-height:1.1;font-weight:700;color:var(--fg);margin-bottom:1.25rem}
+    .band-text h2 em{font-style:italic;color:var(--gold)}
+    .band-text p{font-size:.92rem;color:rgba(245,239,230,.75);line-height:1.8;max-width:42ch}
+
+    /* Team section */
+    #equipo{padding:6rem 3rem;max-width:1300px;margin:0 auto}
+
+    /* Team cards */
+    .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;margin-bottom:5rem}
+    .tc{position:relative;cursor:default}
+    .tc-img{aspect-ratio:3/4;overflow:hidden;position:relative}
+    .tc-img img{width:100%;height:100%;object-fit:cover;object-position:top center;filter:contrast(1.1) saturate(.7);transition:transform .8s,filter .5s}
+    .tc:hover .tc-img img{transform:scale(1.05);filter:contrast(1.15) saturate(.85)}
+    .tc-img::after{content:'';position:absolute;inset:0;border:1px solid var(--border);pointer-events:none}
+    /* Overlay on hover */
+    .tc-hov{position:absolute;inset:0;background:linear-gradient(to top,rgba(14,11,8,.92) 0%,rgba(14,11,8,0) 55%);opacity:0;transition:opacity .4s;display:flex;align-items:flex-end;padding:1.5rem}
+    .tc:hover .tc-hov{opacity:1}
+    .tc-hov-quote{font-family:'Playfair Display',serif;font-style:italic;font-size:.88rem;color:rgba(245,239,230,.85);line-height:1.65}
+    .tc-info{padding:1.5rem 0 0}
+    .tc-role{font-family:'Bebas Neue',sans-serif;font-size:.75rem;letter-spacing:.25em;color:var(--gold);margin-bottom:.4rem}
+    .tc-name{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;margin-bottom:.65rem}
+    .tc-bio{font-size:.85rem;color:var(--muted);line-height:1.75;margin-bottom:1rem}
+    .tc-specs{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+    .tc-spec{font-family:'Bebas Neue',sans-serif;letter-spacing:.12em;font-size:.68rem;padding:.3rem .75rem;border:1px solid var(--border);color:var(--muted)}
+    .tc-num{font-family:'Playfair Display',serif;font-size:5rem;font-weight:700;color:transparent;-webkit-text-stroke:1px rgba(201,169,97,.12);position:absolute;top:.5rem;right:.75rem;line-height:1;pointer-events:none;user-select:none}
+
+    /* Values strip */
+    #valores{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+    .val-wrap{max-width:1300px;margin:0 auto;padding:5rem 3rem;display:grid;grid-template-columns:repeat(4,1fr);gap:3rem}
+    .val-item{}
+    .val-num{font-family:'Playfair Display',serif;font-size:3rem;color:var(--gold);opacity:.4;line-height:1;margin-bottom:.75rem}
+    .val-title{font-family:'Bebas Neue',sans-serif;letter-spacing:.15em;font-size:.9rem;color:var(--fg);margin-bottom:.5rem}
+    .val-txt{font-size:.84rem;color:var(--muted);line-height:1.7}
+
+    /* CTA bottom */
+    #team-cta{text-align:center;padding:8rem 2rem;max-width:700px;margin:0 auto}
+    .cta-ttl{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,4vw,3rem);line-height:1.15;margin-bottom:1.5rem}
+    .cta-ttl em{font-style:italic;color:var(--gold)}
+    .cta-sub{color:var(--muted);font-size:.95rem;margin-bottom:2.5rem;line-height:1.75}
+
+    /* Footer */
+    footer{background:var(--bg2);border-top:1px solid var(--border);padding:4.5rem 2rem 2rem;position:relative;overflow:hidden}
+    .f-wm{position:absolute;bottom:-.5rem;left:50%;transform:translateX(-50%);font-family:'Playfair Display',serif;font-size:clamp(5rem,14vw,11rem);font-weight:700;color:transparent;-webkit-text-stroke:1px rgba(201,169,97,.07);white-space:nowrap;pointer-events:none;user-select:none}
+    .f-grid{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:3rem;position:relative;z-index:1}
+    .f-logo{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--gold);margin-bottom:.85rem}
+    .f-desc{font-size:.84rem;color:var(--muted);line-height:1.75;max-width:26ch}
+    .f-col h4{font-family:'Bebas Neue',sans-serif;letter-spacing:.22em;font-size:.74rem;color:var(--muted);margin-bottom:1.25rem;font-weight:400}
+    .f-col ul{list-style:none}
+    .f-col ul li{margin-bottom:.55rem}
+    .f-col ul li a,.f-col p a{font-size:.84rem;color:var(--muted);text-decoration:none;transition:color .3s}
+    .f-col ul li a:hover,.f-col p a:hover{color:var(--gold)}
+    .f-col p{font-size:.84rem;color:var(--muted);line-height:1.75}
+    .f-bot{max-width:1300px;margin:3rem auto 0;padding-top:1.5rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:.73rem;color:var(--muted);position:relative;z-index:1;flex-wrap:wrap;gap:.5rem}
+
+    /* Float CTA */
+    #fcta{position:fixed;bottom:1.5rem;right:1.5rem;z-index:900;display:none}
+    @media(max-width:768px){#fcta{display:block}}
+    .fbtn{display:flex;align-items:center;justify-content:center;width:3.4rem;height:3.4rem;background:var(--gold);border-radius:9999px;color:var(--bg);text-decoration:none;box-shadow:0 4px 20px rgba(201,169,97,.4);animation:pcta 2.2s ease-in-out infinite}
+    @keyframes pcta{0%,100%{box-shadow:0 4px 20px rgba(201,169,97,.4)}50%{box-shadow:0 4px 36px rgba(201,169,97,.7)}}
+
+    /* Scroll reveals */
+    .rv{opacity:0;transform:translateY(32px);transition:opacity .75s ease,transform .75s ease}
+    .rv.in{opacity:1;transform:none}
+    @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+    /* Responsive */
+    @media(max-width:1024px){
+      #page-head{grid-template-columns:1fr;gap:2rem;padding:10rem 2rem 5rem}
+      .team-grid{grid-template-columns:1fr 1fr;gap:1.5rem}
+      .val-wrap{grid-template-columns:repeat(2,1fr)}
+      .f-grid{grid-template-columns:1fr 1fr;gap:2.5rem}
+    }
+    @media(max-width:768px){
+      .nav-links,.nav-r .nav-tel,.nav-r .btn-res{display:none}
+      #page-head{padding:9rem 1.5rem 4rem}
+      #shop-band{height:320px}
+      .band-text{padding:2.5rem 1.5rem;max-width:100%}
+      #equipo{padding:5rem 1.5rem}
+      .team-grid{grid-template-columns:1fr}
+      .val-wrap{grid-template-columns:1fr;padding:3.5rem 1.5rem}
+      #team-cta{padding:6rem 1.5rem}
+      .f-grid{grid-template-columns:1fr;gap:2rem}
+      .f-bot{flex-direction:column;text-align:center}
+    }
+  </style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- Navbar -->
+<nav id="nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-in">
+    <a href="index.html" class="nav-logo">Leon's</a>
+    <ul class="nav-links">
+      <li><a href="index.html" data-es="Inicio" data-en="Home">Inicio</a></li>
+      <li><a href="servicios.html" data-es="Servicios" data-en="Services">Servicios</a></li>
+      <li><a href="equipo.html" class="active" data-es="Equipo" data-en="Team">Equipo</a></li>
+      <li><a href="contacto.html" data-es="Contacto" data-en="Contact">Contacto</a></li>
+    </ul>
+    <div class="nav-r">
+      <a href="tel:+34913866451" class="nav-tel" aria-label="Llamar">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 8.37a16 16 0 006.72 6.72l1.74-1.74a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+        <span>913 86 64 51</span>
+      </a>
+      <a href="https://wa.me/34913866451?text=Hola%2C%20me%20gustar%C3%ADa%20reservar%20una%20cita%20en%20Leon%27s%20Peluqueros." class="btn-res" target="_blank" rel="noopener" data-es="Reservar Cita" data-en="Book Now">Reservar Cita</a>
+      <button class="lang" onclick="toggleLang()" id="langBtn" aria-label="Cambiar idioma">EN</button>
+    </div>
+  </div>
+</nav>
+
+<!-- Page Header -->
+<header id="page-head">
+  <div class="ph-left">
+    <p class="lbl rv" data-es="EL EQUIPO" data-en="THE TEAM">EL EQUIPO</p>
+    <h1 class="rv">
+      <span data-es="Manos que" data-en="Hands that">Manos que</span><br>
+      <em data-es="cuentan historias" data-en="tell stories">cuentan historias</em>
+    </h1>
+  </div>
+  <div class="ph-right">
+    <p class="rv" data-es="Cada barbero de Leon's lleva consigo años de oficio, curiosidad y respeto por quien se sienta en su silla. No somos una cadena. Somos personas con nombre." data-en="Every barber at Leon's carries years of craft, curiosity, and respect for whoever sits in their chair. We're not a chain. We're people with names.">Cada barbero de Leon's lleva consigo años de oficio, curiosidad y respeto por quien se sienta en su silla. No somos una cadena. Somos personas con nombre.</p>
+  </div>
+</header>
+
+<div class="sep" role="separator"></div>
+
+<!-- Shop photo band -->
+<div id="shop-band">
+  <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1920&q=80" alt="Interior de Leon's Peluqueros Madrid" width="1920" height="480" loading="lazy">
+  <div class="band-text">
+    <p class="lbl" data-es="EL ESPACIO" data-en="THE SPACE">EL ESPACIO</p>
+    <h2><span data-es="Donde el oficio" data-en="Where craft">Donde el oficio</span><br><em data-es="tiene su lugar" data-en="finds its home">tiene su lugar</em></h2>
+    <p data-es="Nuestro salón en Av. de Betanzos es un espacio pensado para que el cliente se sienta a gusto desde que cruza la puerta. Sin pantallas, sin ruido innecesario — solo el sonido de las tijeras y un ritual." data-en="Our salon on Av. de Betanzos is designed so the client feels at ease from the moment they walk in. No screens, no unnecessary noise — just the sound of scissors and a ritual.">Nuestro salón en Av. de Betanzos es un espacio pensado para que el cliente se sienta a gusto desde que cruza la puerta. Sin pantallas, sin ruido innecesario — solo el sonido de las tijeras y un ritual.</p>
+  </div>
+</div>
+
+<!-- Team -->
+<section id="equipo">
+  <div class="team-grid">
+
+    <article class="tc rv">
+      <div class="tc-img">
+        <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=600&q=80" alt="León, Fundador y Maestro Barbero de Leon's Peluqueros" width="600" height="800" loading="lazy">
+        <div class="tc-hov">
+          <p class="tc-hov-quote" data-es="&ldquo;Cada cliente entra con una idea y sale con la mejor versión de ella.&rdquo;" data-en="&ldquo;Every client comes in with an idea and leaves with the best version of it.&rdquo;">&ldquo;Cada cliente entra con una idea y sale con la mejor versión de ella.&rdquo;</p>
+        </div>
+      </div>
+      <div class="tc-info">
+        <p class="tc-role" data-es="FUNDADOR · MAESTRO BARBERO" data-en="FOUNDER · MASTER BARBER">FUNDADOR · MAESTRO BARBERO</p>
+        <h2 class="tc-name">León</h2>
+        <p class="tc-bio" data-es="Más de 15 años perfeccionando el arte del corte clásico y contemporáneo. León fundó la barbería con una idea sencilla: hacer bien lo que otros hacen deprisa. Su especialidad es leer a cada cliente y encontrar el corte que lleva dentro. Aprendió el oficio en Madrid y se formó con maestros de Barcelona y Lisboa antes de abrir Leon's." data-en="More than 15 years perfecting the art of classic and contemporary cutting. León founded the barbershop with a simple idea: do well what others rush. His speciality is reading each client and finding the cut that suits them best. He trained in Madrid and studied under masters in Barcelona and Lisbon before opening Leon's.">Más de 15 años perfeccionando el arte del corte clásico y contemporáneo. León fundó la barbería con una idea sencilla: hacer bien lo que otros hacen deprisa. Su especialidad es leer a cada cliente y encontrar el corte que lleva dentro. Aprendió el oficio en Madrid y se formó con maestros de Barcelona y Lisboa antes de abrir Leon's.</p>
+        <div class="tc-specs">
+          <span class="tc-spec" data-es="CORTE CLÁSICO" data-en="CLASSIC CUT">CORTE CLÁSICO</span>
+          <span class="tc-spec" data-es="AFEITADO NAVAJA" data-en="RAZOR SHAVE">AFEITADO NAVAJA</span>
+          <span class="tc-spec" data-es="ASESORAMIENTO" data-en="CONSULTATION">ASESORAMIENTO</span>
+        </div>
+      </div>
+      <span class="tc-num" aria-hidden="true">01</span>
+    </article>
+
+    <article class="tc rv">
+      <div class="tc-img">
+        <img src="https://images.unsplash.com/photo-1567894340315-735d7c361db0?w=600&q=80" alt="Adrián, Barbero Senior de Leon's Peluqueros" width="600" height="800" loading="lazy">
+        <div class="tc-hov">
+          <p class="tc-hov-quote" data-es="&ldquo;La precisión no se improvisa. Se entrena todos los días.&rdquo;" data-en="&ldquo;Precision isn't improvised. It's trained every single day.&rdquo;">&ldquo;La precisión no se improvisa. Se entrena todos los días.&rdquo;</p>
+        </div>
+      </div>
+      <div class="tc-info">
+        <p class="tc-role" data-es="BARBERO SENIOR" data-en="SENIOR BARBER">BARBERO SENIOR</p>
+        <h2 class="tc-name">Adrián</h2>
+        <p class="tc-bio" data-es="Especialista en degradados y diseño de barba con un ojo único para la geometría facial. Adrián ha formado parte del equipo desde el primer año, aportando precisión quirúrgica y una pasión genuina por los acabados impecables. Ha participado en competiciones de barbería a nivel nacional." data-en="Specialist in fades and beard design with a unique eye for facial geometry. Adrián has been part of the team since year one, bringing surgical precision and a genuine passion for impeccable finishes. He has competed in national barbering championships.">Especialista en degradados y diseño de barba con un ojo único para la geometría facial. Adrián ha formado parte del equipo desde el primer año, aportando precisión quirúrgica y una pasión genuina por los acabados impecables. Ha participado en competiciones de barbería a nivel nacional.</p>
+        <div class="tc-specs">
+          <span class="tc-spec" data-es="DEGRADADOS" data-en="FADES">DEGRADADOS</span>
+          <span class="tc-spec" data-es="DISEÑO DE BARBA" data-en="BEARD DESIGN">DISEÑO DE BARBA</span>
+          <span class="tc-spec" data-es="SKIN FADE" data-en="SKIN FADE">SKIN FADE</span>
+        </div>
+      </div>
+      <span class="tc-num" aria-hidden="true">02</span>
+    </article>
+
+    <article class="tc rv">
+      <div class="tc-img">
+        <img src="https://images.unsplash.com/photo-1622287162716-f311baa1a2b8?w=600&q=80" alt="Marcos, Barbero de Leon's Peluqueros" width="600" height="800" loading="lazy">
+        <div class="tc-hov">
+          <p class="tc-hov-quote" data-es="&ldquo;Me gusta cuando el cliente no espera y le sorprendo con algo mejor de lo que pedía.&rdquo;" data-en="&ldquo;I love when the client has no expectations and I surprise them with something better than they asked for.&rdquo;">&ldquo;Me gusta cuando el cliente no espera y le sorprendo con algo mejor de lo que pedía.&rdquo;</p>
+        </div>
+      </div>
+      <div class="tc-info">
+        <p class="tc-role" data-es="BARBERO" data-en="BARBER">BARBERO</p>
+        <h2 class="tc-name">Marcos</h2>
+        <p class="tc-bio" data-es="Formado en las últimas técnicas internacionales de corte, Marcos aporta energía, creatividad y una perspectiva fresca al equipo. Especialista en cortes modernos y texturas. Apasionado de las tendencias internacionales, sabe adaptarlas a cada tipo de cabello y cara sin perder el carácter del cliente." data-en="Trained in the latest international cutting techniques, Marcos brings energy, creativity and a fresh perspective to the team. He specialises in modern cuts and textures. Passionate about international trends, he knows how to adapt them to every hair type and face without losing the client's character.">Formado en las últimas técnicas internacionales de corte, Marcos aporta energía, creatividad y una perspectiva fresca al equipo. Especialista en cortes modernos y texturas. Apasionado de las tendencias internacionales, sabe adaptarlas a cada tipo de cabello y cara sin perder el carácter del cliente.</p>
+        <div class="tc-specs">
+          <span class="tc-spec" data-es="CORTES MODERNOS" data-en="MODERN CUTS">CORTES MODERNOS</span>
+          <span class="tc-spec" data-es="TEXTURAS" data-en="TEXTURES">TEXTURAS</span>
+          <span class="tc-spec" data-es="TENDENCIAS" data-en="TRENDS">TENDENCIAS</span>
+        </div>
+      </div>
+      <span class="tc-num" aria-hidden="true">03</span>
+    </article>
+
+  </div>
+</section>
+
+<!-- Values -->
+<div id="valores">
+  <div class="val-wrap">
+    <div class="rv">
+      <p class="val-num" aria-hidden="true">15+</p>
+      <p class="val-title" data-es="AÑOS DE OFICIO" data-en="YEARS OF CRAFT">AÑOS DE OFICIO</p>
+      <p class="val-txt" data-es="Desde 2009 en el barrio, afinando cada detalle de la experiencia." data-en="In the neighbourhood since 2009, refining every detail of the experience.">Desde 2009 en el barrio, afinando cada detalle de la experiencia.</p>
+    </div>
+    <div class="rv">
+      <p class="val-num" aria-hidden="true">3</p>
+      <p class="val-title" data-es="BARBEROS ESPECIALIZADOS" data-en="SPECIALIST BARBERS">BARBEROS ESPECIALIZADOS</p>
+      <p class="val-txt" data-es="Cada uno con su estilo y su fortaleza. Juntos, cubrimos todo." data-en="Each with their own style and strength. Together, we cover everything.">Cada uno con su estilo y su fortaleza. Juntos, cubrimos todo.</p>
+    </div>
+    <div class="rv">
+      <p class="val-num" aria-hidden="true">∞</p>
+      <p class="val-title" data-es="CORTES PERSONALIZADOS" data-en="PERSONALISED CUTS">CORTES PERSONALIZADOS</p>
+      <p class="val-txt" data-es="Sin plantillas. Cada corte parte de un ritual, no de un catálogo." data-en="No templates. Every cut starts with a ritual, not a catalogue.">Sin plantillas. Cada corte parte de un ritual, no de un catálogo.</p>
+    </div>
+    <div class="rv">
+      <p class="val-num" aria-hidden="true">★</p>
+      <p class="val-title" data-es="CLIENTES HABITUALES" data-en="REGULAR CLIENTS">CLIENTES HABITUALES</p>
+      <p class="val-txt" data-es="La mayoría lleva más de tres años viniendo. Eso lo dice todo." data-en="Most have been coming for over three years. That says it all.">La mayoría lleva más de tres años viniendo. Eso lo dice todo.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div style="background:var(--bg)">
+  <section id="team-cta">
+    <p style="font-family:'Bebas Neue',sans-serif;font-size:.78rem;letter-spacing:.32em;color:var(--gold);margin-bottom:1.25rem" class="rv" data-es="RESERVA TU CITA" data-en="BOOK YOUR APPOINTMENT">RESERVA TU CITA</p>
+    <h2 class="cta-ttl rv" data-es="¿Con quién quieres <em>tu próximo corte?</em>" data-en="Who do you want for <em>your next cut?</em>">¿Con quién quieres <em>tu próximo corte?</em></h2>
+    <p class="cta-sub rv" data-es="Escríbenos por WhatsApp y dinos a quién prefieres. Lo organizamos en un momento." data-en="Message us on WhatsApp and tell us who you'd prefer. We'll sort it out straight away.">Escríbenos por WhatsApp y dinos a quién prefieres. Lo organizamos en un momento.</p>
+    <div class="rv" style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+      <a href="https://wa.me/34913866451?text=Hola%2C%20me%20gustar%C3%ADa%20reservar%20una%20cita%20en%20Leon%27s%20Peluqueros." class="btn-p" target="_blank" rel="noopener" data-es="Reservar por WhatsApp" data-en="Book on WhatsApp">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Reservar por WhatsApp
+      </a>
+      <a href="servicios.html" class="btn-g" data-es="Ver Servicios" data-en="View Services">Ver Servicios</a>
+    </div>
+  </section>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="f-wm" aria-hidden="true">LEON'S</div>
+  <div class="f-grid">
+    <div>
+      <p class="f-logo">Leon's Peluqueros</p>
+      <p class="f-desc" data-es="Barbería de oficio en Madrid. Cortes con carácter, trato con tiempo." data-en="A craftsman's barbershop in Madrid. Character cuts, time well spent.">Barbería de oficio en Madrid. Cortes con carácter, trato con tiempo.</p>
+    </div>
+    <div class="f-col">
+      <h4 data-es="NAVEGAR" data-en="NAVIGATE">NAVEGAR</h4>
+      <ul>
+        <li><a href="index.html" data-es="Inicio" data-en="Home">Inicio</a></li>
+        <li><a href="servicios.html" data-es="Servicios" data-en="Services">Servicios</a></li>
+        <li><a href="equipo.html" data-es="Equipo" data-en="Team">Equipo</a></li>
+        <li><a href="contacto.html" data-es="Contacto" data-en="Contact">Contacto</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4 data-es="HORARIO" data-en="HOURS">HORARIO</h4>
+      <p data-es="Lunes – Viernes<br>09:00 – 20:00<br><br>Sáb. y Dom.<br>Consultar" data-en="Mon – Fri<br>9:00 AM – 8:00 PM<br><br>Sat & Sun<br>By inquiry">Lunes – Viernes<br>09:00 – 20:00<br><br>Sáb. y Dom.<br>Consultar</p>
+    </div>
+    <div class="f-col">
+      <h4 data-es="CONTACTO" data-en="CONTACT">CONTACTO</h4>
+      <p>Av. de Betanzos, 53<br>28029 Madrid<br><br><a href="tel:+34913866451">+34 913 86 64 51</a><br><a href="mailto:info@leonspecluqueros.com">info@leonspecluqueros.com</a></p>
+    </div>
+    <div class="f-col">
+      <h4 data-es="SÍGUENOS" data-en="FOLLOW US">SÍGUENOS</h4>
+      <ul>
+        <li><a href="https://www.instagram.com/leonspecluqueros" target="_blank" rel="noopener" aria-label="Instagram de Leon's Peluqueros">Instagram</a></li>
+        <li><a href="https://www.tiktok.com/@leonspecluqueros" target="_blank" rel="noopener" aria-label="TikTok de Leon's Peluqueros">TikTok</a></li>
+        <li><a href="https://www.facebook.com/leonspecluqueros" target="_blank" rel="noopener" aria-label="Facebook de Leon's Peluqueros">Facebook</a></li>
+        <li><a href="https://wa.me/34913866451" target="_blank" rel="noopener" aria-label="WhatsApp de Leon's Peluqueros">WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="f-bot">
+    <span>© 2025 Leon's Peluqueros. <span data-es="Todos los derechos reservados." data-en="All rights reserved.">Todos los derechos reservados.</span></span>
+    <span>Av. de Betanzos, 53 · Fuencarral-El Pardo · 28029 Madrid</span>
+  </div>
+</footer>
+
+<div id="fcta">
+  <a href="https://wa.me/34913866451?text=Hola%2C%20me%20gustar%C3%ADa%20reservar%20una%20cita%20en%20Leon%27s%20Peluqueros." class="fbtn" target="_blank" rel="noopener" aria-label="Reservar cita por WhatsApp">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+</div>
+
+<script>
+let lang = localStorage.getItem('leons-lang') || 'es';
+function applyLang(l) {
+  document.querySelectorAll('[data-es]').forEach(el => { el.innerHTML = l === 'es' ? el.dataset.es : el.dataset.en; });
+  document.getElementById('langBtn').textContent = l === 'es' ? 'EN' : 'ES';
+  document.documentElement.lang = l === 'es' ? 'es' : 'en';
+}
+function toggleLang() { lang = lang === 'es' ? 'en' : 'es'; localStorage.setItem('leons-lang', lang); applyLang(lang); }
+applyLang(lang);
+
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 80); }, { passive: true });
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.07, rootMargin: '0px 0px -30px 0px' });
+// Small delay so CSS transition has time to initialise before first reveal
+setTimeout(() => { document.querySelectorAll('.rv').forEach(el => io.observe(el)); }, 50);
+</script>
+</body>
+</html>
